@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TableFlow Library - Demo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+
+    h1 {
+      color: #333;
+      border-bottom: 3px solid #007bff;
+      padding-bottom: 10px;
+    }
+
+    h2 {
+      color: #555;
+      margin-top: 40px;
+    }
+
+    .controls {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .control-group label {
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .control-group input,
+    .control-group select {
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .control-group input:focus,
+    .control-group select:focus {
+      outline: none;
+      border-color: #007bff;
+      box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+    }
+
+    .table-wrapper {
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: #f8f9fa;
+      border-bottom: 2px solid #dee2e6;
+    }
+
+    th {
+      padding: 12px 15px;
+      text-align: left;
+      font-weight: 600;
+      color: #333;
+      user-select: none;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #dee2e6;
+      transition: background 0.15s;
+    }
+
+    tbody tr:hover {
+      background: #f8f9fa;
+    }
+
+    td {
+      padding: 12px 15px;
+      color: #555;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-sp {
+      background: #cfe2ff;
+      color: #084298;
+    }
+
+    .badge-rj {
+      background: #d1e7dd;
+      color: #0f5132;
+    }
+
+    .badge-mg {
+      background: #f8d7da;
+      color: #842029;
+    }
+
+    .badge-ba {
+      background: #fff3cd;
+      color: #664d03;
+    }
+
+    .badge-active {
+      background: #d1e7dd;
+      color: #0f5132;
+    }
+
+    .badge-inactive {
+      background: #f8d7da;
+      color: #842029;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      padding: 6px 12px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    button.btn-secondary {
+      background: #6c757d;
+    }
+
+    button.btn-secondary:hover {
+      background: #545b62;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 15px;
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-item input[type="checkbox"],
+    .filter-item input[type="radio"] {
+      cursor: pointer;
+    }
+
+    .filter-item label {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .info-box {
+      background: #e7f3ff;
+      border-left: 4px solid #007bff;
+      padding: 12px 15px;
+      margin-bottom: 20px;
+      border-radius: 4px;
+      font-size: 14px;
+      color: #004085;
+    }
+
+    code {
+      background: #f4f4f4;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <h1>📊 TableFlow Library Demo</h1>
+
+  <div class="info-box">
+    <strong>Features:</strong> Sorting by clicking headers • Text search • Category filtering • Custom filters • Checkbox/Radio filters
+  </div>
+
+  <!-- CONTROLS -->
+  <div class="controls">
+    <div class="control-group">
+      <label for="buscar">🔍 Search</label>
+      <input type="text" id="buscar" placeholder="Search by name, state, etc..." data-tableflow-search-to="#tabela">
+    </div>
+
+    <div class="control-group">
+      <label for="filtro-estado">State Filter</label>
+      <select id="filtro-estado" data-filter-attr="estado" data-tableflow-filter-to="#tabela">
+        <option value="">All States</option>
+        <option value="SP">São Paulo</option>
+        <option value="RJ">Rio de Janeiro</option>
+        <option value="MG">Minas Gerais</option>
+        <option value="BA">Bahia</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="filtro-idade">Min Age Filter</label>
+      <select id="filtro-idade" data-tableflow-filter-to="#tabela" data-filter-attr="idade">
+        <option value="">All Ages</option>
+        <option value="25+">25+</option>
+        <option value="30+">30+</option>
+        <option value="35+">35+</option>
+        <option value="40+">40+</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label>&nbsp;</label>
+      <button onclick="resetTableFlow()">Reset All Filters</button>
+    </div>
+  </div>
+
+  <!-- FILTER GROUP: Checkboxes -->
+  <div class="filter-group">
+    <strong>Status:</strong>
+    <div class="filter-item">
+      <input type="checkbox" id="filter-ativo" data-tableflow-filter-to="#tabela" data-filter-attr="ativo" data-filter-value="true">
+      <label for="filter-ativo">Active Only</label>
+    </div>
+  </div>
+
+  <!-- FILTER GROUP: Radios -->
+  <div class="filter-group">
+    <strong>Category:</strong>
+    <div class="filter-item">
+      <input type="radio" id="cat-all" name="categoria" value="" data-tableflow-filter-to="#tabela" data-filter-attr="categoria">
+      <label for="cat-all">All</label>
+    </div>
+    <div class="filter-item">
+      <input type="radio" id="cat-admin" name="categoria" value="admin" data-tableflow-filter-to="#tabela" data-filter-attr="categoria">
+      <label for="cat-admin">Admin</label>
+    </div>
+    <div class="filter-item">
+      <input type="radio" id="cat-user" name="categoria" value="user" data-tableflow-filter-to="#tabela" data-filter-attr="categoria">
+      <label for="cat-user">User</label>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrapper">
+    <table class="tableflow-table" id="tabela"
+      data-sortable="true"
+      data-initial-sort-attr="estado"
+      data-initial-sort-order="asc">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th data-sort-attr="estado">State</th>
+          <th data-sort-attr="idade" title="Click to sort">Age</th>
+          <th>Category</th>
+          <th>Status</th>
+          <th data-sortable="false">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-estado="SP" data-idade="30+" data-ativo="true" data-categoria="admin">
+          <td>1</td>
+          <td>João Silva</td>
+          <td><span class="badge badge-sp">SP</span></td>
+          <td>33</td>
+          <td>Admin</td>
+          <td><span class="badge badge-active">Active</span></td>
+          <td><button class="btn-secondary" onclick="alert('Edit João')">Edit</button></td>
+        </tr>
+        <tr data-estado="RJ" data-idade="25+" data-ativo="true" data-categoria="user">
+          <td>2</td>
+          <td>Maria Santos</td>
+          <td><span class="badge badge-rj">RJ</span></td>
+          <td>28</td>
+          <td>User</td>
+          <td><span class="badge badge-active">Active</span></td>
+          <td><button class="btn-secondary" onclick="alert('Edit Maria')">Edit</button></td>
+        </tr>
+        <tr data-estado="MG" data-idade="35+" data-ativo="true" data-categoria="admin">
+          <td>3</td>
+          <td>Carlos Oliveira</td>
+          <td><span class="badge badge-mg">MG</span></td>
+          <td>42</td>
+          <td>Admin</td>
+          <td><span class="badge badge-active">Active</span></td>
+          <td><button class="btn-secondary" onclick="alert('Edit Carlos')">Edit</button></td>
+        </tr>
+        <tr data-estado="BA" data-idade="25+" data-ativo="false" data-categoria="user">
+          <td>4</td>
+          <td>Ana Costa</td>
+          <td><span class="badge badge-ba">BA</span></td>
+          <td>21</td>
+          <td>User</td>
+          <td><span class="badge badge-inactive">Inactive</span></td>
+          <td><button class="btn-secondary" onclick="alert('Edit Ana')">Edit</button></td>
+        </tr>
+        <tr data-estado="SP" data-idade="30+" data-ativo="true" data-categoria="user">
+          <td>5</td>
+          <td>Pedro Lima</td>
+          <td><span class="badge badge-sp">SP</span></td>
+          <td>31</td>
+          <td>User</td>
+          <td><span class="badge badge-active">Active</span></td>
+          <td><button class="btn-secondary" onclick="alert('Edit Pedro')">Edit</button></td>
+        </tr>
+        <tr data-estado="RJ" data-idade="40+" data-ativo="true" data-categoria="admin">
+          <td>6</td>
+          <td>Fernanda Teixeira</td>
+          <td><span class="badge badge-rj">RJ</span></td>
+          <td>45</td>
+          <td>Admin</td>
+          <td><span class="badge badge-active">Active</span></td>
+          <td><button class="btn-secondary" onclick="alert('Edit Fernanda')">Edit</button></td>
+        </tr>
+        <tr data-estado="MG" data-idade="25+" data-ativo="true" data-categoria="user">
+          <td>7</td>
+          <td>Lucas Mendes</td>
+          <td><span class="badge badge-mg">MG</span></td>
+          <td>26</td>
+          <td>User</td>
+          <td><span class="badge badge-active">Active</span></td>
+          <td><button class="btn-secondary" onclick="alert('Edit Lucas')">Edit</button></td>
+        </tr>
+        <tr data-estado="SP" data-idade="40+" data-ativo="false" data-categoria="admin">
+          <td>8</td>
+          <td>Juliana Rocha</td>
+          <td><span class="badge badge-sp">SP</span></td>
+          <td>38</td>
+          <td>Admin</td>
+          <td><span class="badge badge-inactive">Inactive</span></td>
+          <td><button class="btn-secondary" onclick="alert('Edit Juliana')">Edit</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Example: Custom Filter (Age > 30)</h2>
+  <div class="controls">
+    <button onclick="addCustomFilter()">Add Custom Filter: Age > 30</button>
+    <button onclick="removeCustomFilter()" class="btn-secondary">Remove Custom Filter</button>
+    <button onclick="testProgrammaticSort()" class="btn-secondary">Sort by Name Ascending</button>
+  </div>
+
+  <h2>Example: Filter Element (Programmatic)</h2>
+  <div class="controls">
+    <div class="control-group">
+      <label for="custom-age">Filter by Min Age:</label>
+      <input type="range" id="custom-age" min="20" max="50" step="5" value="">
+    </div>
+    <button onclick="setupElementFilter()" style="margin-top: 32px;">Activate Element Filter</button>
+  </div>
+
+  <h2>Instance Access</h2>
+  <div class="controls">
+    <button onclick="showInstance()">Show Instance in Console</button>
+    <button onclick="testProgrammaticSearch()" class="btn-secondary">Search 'João' programmatically</button>
+    <button onclick="testAccessFromDOM()" class="btn-secondary">Access from DOM element</button>
+  </div>
+
+  <script src="dist/tableflow.js"></script>
+  <script>
+
+    // Get TableFlow instance
+    const tableFlow = new TableFlow('#tabela');
+
+    // Custom filter function
+    let currentCustomFilter = null;
+
+    function addCustomFilter() {
+      if (currentCustomFilter) {
+        alert('Custom filter already active. Remove it first.');
+        return;
+      }
+
+      currentCustomFilter = function(row) {
+        const ageText = row.querySelector('td:nth-child(4)').textContent.trim();
+        const age = parseInt(ageText, 10);
+        return age > 30;
+      };
+
+      tableFlow.addCustomFilter(currentCustomFilter);
+      alert('✓ Custom filter added: showing only rows with Age > 30');
+    }
+
+    function removeCustomFilter() {
+      if (!currentCustomFilter) {
+        alert('No custom filter active.');
+        return;
+      }
+
+      tableFlow.removeCustomFilter(currentCustomFilter);
+      currentCustomFilter = null;
+      alert('✓ Custom filter removed');
+    }
+
+    function resetTableFlow() {
+      tableFlow.resetAll();
+      // Reset radio buttons
+      document.querySelectorAll('input[name="categoria"]').forEach(r => r.checked = false);
+      alert('✓ All filters and sorting reset');
+    }
+
+    function testProgrammaticSort() {
+      tableFlow.sortBy(2, 'asc');
+      alert('✓ Sorted by name ascending');
+    }
+
+    function testProgrammaticSearch() {
+      tableFlow.search('João');
+      alert('✓ Search for "João" applied programmatically');
+    }
+
+    function testAccessFromDOM() {
+      const instance = document.querySelector('#tabela')._tableFlowInstance;
+      console.log('Instance from DOM:', instance);
+      alert('✓ Instance logged to console');
+    }
+
+    function showInstance() {
+      console.log('TableFlow Instance:', tableFlow);
+      console.log('Methods available:', {
+        search: 'tableFlow.search(text)',
+        sortBy: 'tableFlow.sortBy(attr, order)',
+        resetFilters: 'tableFlow.resetFilters()',
+        resetSorting: 'tableFlow.resetSorting()',
+        resetAll: 'tableFlow.resetAll()',
+        addCategoryFilter: 'tableFlow.addCategoryFilter(selector)',
+        addCustomFilter: 'tableFlow.addCustomFilter(fn)',
+        removeCustomFilter: 'tableFlow.removeCustomFilter(fn)',
+        addFilterElement: 'tableFlow.addFilterElement(element, (row, el) => boolean)',
+        removeFilterElement: 'tableFlow.removeFilterElement(element)',
+      });
+      alert('✓ Instance logged to console');
+    }
+
+    function setupElementFilter() {
+      const ageSelect = document.getElementById('custom-age');
+
+      tableFlow.addFilterElement(ageSelect, (row, element) => {
+        if (!element.value) return true; // Show all if no filter selected
+
+        const minAge = parseInt(element.value, 10);
+        const ageText = row.querySelector('td:nth-child(4)').textContent.trim();
+        const age = parseInt(ageText, 10);
+
+        return age >= minAge;
+      });
+
+      alert('✓ Element filter activated! Now change the "Min Age" select to filter');
+    }
+  </script>
+</body>
+</html>

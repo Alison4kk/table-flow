@@ -1,0 +1,54 @@
+{
+  "name": "tableflow",
+  "version": "1.0.0",
+  "description": "Lightweight JavaScript library to add sorting, search and filtering to HTML tables.",
+  "scripts": {
+    "build": "rollup -c",
+    "dev": "rollup -c --watch",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "docs:deploy": "npm run docs:build && gh-pages -d docs/.vitepress/dist"
+  },
+  "keywords": [
+    "tableflow",
+    "table",
+    "html-table",
+    "sorting",
+    "filter",
+    "search"
+  ],
+  "author": "Alison",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/tableflow.js",
+  "module": "src/tableflow.js",
+  "exports": {
+    ".": "./dist/tableflow.js"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "unpkg": "dist/tableflow.min.js",
+  "jsdelivr": "dist/tableflow.min.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alison4kk/table-flow.git"
+  },
+  "bugs": {
+    "url": "https://github.com/alison4kk/table-flow/issues"
+  },
+  "homepage": "https://alison4kk.github.io/table-flow/",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@rollup/plugin-terser": "^1.0.0",
+    "gh-pages": "^6.3.0",
+    "rollup": "^4.60.2",
+    "vitepress": "^1.6.4"
+  }
+}
