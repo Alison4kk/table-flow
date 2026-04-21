@@ -1,27 +1,38 @@
 # TableFlow
 
-A lightweight JavaScript library to make HTML tables interactive with sorting, searching and filtering.
+![TableFlow logo placeholder](/logo-placeholder.svg)
 
-## Why TableFlow?
+TableFlow is a lightweight JavaScript library that adds sorting, search and filtering to plain HTML tables.
 
-- Small and easy to integrate
-- Works directly with semantic HTML tables
-- Supports declarative bindings with data attributes
-- Also supports programmatic custom filters
+## Why TableFlow
+
+- Zero framework lock-in
+- Works with semantic HTML and data attributes
+- Friendly API for custom filters and advanced behavior
+- Small setup with fast results
+
+## Quick CDN Setup
+
+Use this script tag to load the latest build:
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/alison4kk/table-flow@latest/dist/tableflow.min.js"></script>
+```
 
 ## Start Here
 
 - [Getting Started](/guide/getting-started)
-- [API](/guide/api)
+- [API Reference](/guide/api)
+- [Simple Example](/examples/simple-basics)
+- [Complex Examples](/examples/complex-directory)
 
-## Deploy Docs
+## What You Will Learn
 
-The project includes a ready command to publish docs to GitHub Pages:
+1. How to initialize TableFlow in under 2 minutes.
+2. How to build searchable and sortable tables.
+3. How to combine category, checkbox and radio filters.
+4. How to create custom, programmatic filtering logic.
 
-npm run docs:deploy
+## Notes For Production
 
-Before the first deploy:
-
-1. Create the repository on GitHub.
-2. Update placeholders in package.json and docs/.vitepress/config.mjs.
-3. Enable GitHub Pages to serve from the gh-pages branch.
+Examples in this documentation intentionally use `@latest` to always demonstrate the newest release. If you need deterministic behavior in production, pin a fixed version.
